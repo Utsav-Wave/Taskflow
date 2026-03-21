@@ -20,6 +20,12 @@ export const AuthProvider = ({ children }) => {
     if (savedUser) {
       setUser(JSON.parse(savedUser));
     }
+    // ✅ Add Guest User if not already in users
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    if (!users.find(u => u.email === 'guest@taskflow.com')) {
+      users.push({ name: 'Guest User', email: 'guest@taskflow.com', password: 'guest123' });
+      localStorage.setItem('users', JSON.stringify(users));
+    }
     setLoading(false);
   }, []);
 
