@@ -45,6 +45,14 @@ const Login = ({ onSwitchToSignup }) => {
     }
   };
 
+  const handleGuestUser = () => {
+    const email = 'guest@taskflow.com';
+    const password = 'guest123';
+    setFormData({ email, password });
+    const result = login(email, password);
+    if (result.success) toast.success("Logged in as Guest!");
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center p-4">
       <div className="max-w-md w-full">
@@ -124,6 +132,13 @@ const Login = ({ onSwitchToSignup }) => {
               <ArrowRight className="w-5 h-5" />
             </button>
           </form>
+          {/* ==== Guest Button ==== */}
+          <button
+            onClick={handleGuestUser}
+            className="text-primary-600 dark:text-primary-400 font-semibold hover:underline"
+          >
+            Guest User
+          </button>
 
           {/* Switch to Signup */}
           <div className="mt-6 text-center">
